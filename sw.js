@@ -1,6 +1,6 @@
 // Offline-Speicher für Denksport. Zuerst das Netz fragen (damit Updates ankommen),
 // ohne Netz die gespeicherte Kopie nehmen.
-const VERSION = '1.1.0';
+const VERSION = '1.1.2';
 const CACHE = 'denksport-' + VERSION;
 const DATEIEN = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
@@ -11,7 +11,7 @@ const DATEIEN = [
 ];
 
 self.addEventListener('install', ev => {
-  ev.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting()));
+  ev.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', ev => {
@@ -29,7 +29,8 @@ self.addEventListener('fetch', ev => {
   if (url.origin !== location.origin) return;
   ev.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const netz = fetch(req).then(async res => {
+    // no-cache: beim Server nachfragen, ob es eine neuere Fassung gibt (sonst hält der Browser bis zu 10 Minuten die alte)
+    const netz = fetch(req, { cache: 'no-cache' }).then(async res => {
       if (res.ok && res.type === 'basic') await cache.put(req, res.clone());
       return res;
     });

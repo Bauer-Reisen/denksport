@@ -55,7 +55,7 @@ export const NEUE_KARTEN = [
   // Berge
   k('bg2-zugspitze-land', 'Berge', 'An welches Nachbarland grenzt der Gipfel der Zugspitze?', 'Österreich', ['Schweiz', 'Italien'], 'Über den Gipfel der Zugspitze verläuft die Grenze zu Österreich.', 1),
   k('bg2-erzgebirge', 'Berge', 'Welches Gebirge bildet einen großen Teil der Grenze zwischen Sachsen und Tschechien?', 'Erzgebirge', ['Harz', 'Thüringer Wald'], 'Das Erzgebirge liegt an der Grenze von Sachsen und Tschechien.', 1),
-  k('bg2-bastei', 'Berge', 'In welchem Gebirge steht die Felsformation Bastei?', 'Elbsandsteingebirge', ['Harz', 'Erzgebirge'], 'Die Bastei steht im Elbsandsteingebirge, in der Sächsischen Schweiz.', 1),
+  k('bg2-bastei', 'Berge', 'In welchem Gebirge steht die Felsformation Bastei?', 'Elbsandsteingebirge', ['Fichtelgebirge', 'Erzgebirge'], 'Die Bastei steht im Elbsandsteingebirge, in der Sächsischen Schweiz.', 1),
   k('bg2-hermann', 'Berge', 'In welchem Mittelgebirge steht das Hermannsdenkmal?', 'Teutoburger Wald', ['Harz', 'Weserbergland'], 'Das Hermannsdenkmal steht im Teutoburger Wald bei Detmold.', 1),
   k('bg2-kyffhaeuser', 'Berge', 'In welchem Gebirge schläft der Sage nach Kaiser Barbarossa?', 'Kyffhäuser', ['Harz', 'Taunus'], 'Im Kyffhäuser schläft der Sage nach Barbarossa, bis Deutschland ihn braucht.', 1),
   k('bg2-brocken-land', 'Berge', 'In welchem Bundesland liegt der Brocken?', 'Sachsen-Anhalt', ['Niedersachsen', 'Thüringen'], 'Der Brocken liegt in Sachsen-Anhalt.', 2),
@@ -105,7 +105,7 @@ export const NEUE_KARTEN = [
   k('wz2-goethe-schiller', 'Wahrzeichen', 'In welcher Stadt steht das Goethe-Schiller-Denkmal vor dem Nationaltheater?', 'Weimar', ['Jena', 'Marbach am Neckar'], 'Goethe und Schiller stehen gemeinsam vor dem Nationaltheater in Weimar.', 2),
   k('wz2-fass', 'Wahrzeichen', 'In welchem Schloss liegt das „Große Fass“, ein riesiges Weinfass aus dem 18. Jahrhundert?', 'Heidelberger Schloss', ['Würzburger Residenz', 'Albrechtsburg Meißen'], 'Im Heidelberger Schloss liegt das Große Fass – bewacht vom Zwerg Perkeo.', 2),
   k('wz2-schwerin', 'Wahrzeichen', 'In welcher Stadt steht das Märchenschloss auf einer Insel, in dem der Landtag tagt?', 'Schwerin', ['Rostock', 'Wismar'], 'Im Schweriner Schloss auf der Burginsel tagt der Landtag von Mecklenburg-Vorpommern.', 3),
-  k('wz2-hambach', 'Wahrzeichen', 'Bei welcher Stadt steht das Hambacher Schloss, Wiege der Demokratie von 1832?', 'Neustadt an der Weinstraße', ['Speyer', 'Landau'], 'Das Hambacher Schloss steht bei Neustadt an der Weinstraße.', 3),
+  k('wz2-hambach', 'Wahrzeichen', 'Bei welcher Stadt steht das Hambacher Schloss, Wiege der Demokratie von 1832?', 'Neustadt an der Weinstraße', ['Bad Dürkheim', 'Landau in der Pfalz'], 'Das Hambacher Schloss steht bei Neustadt an der Weinstraße.', 3),
   k('wz2-maeuseturm', 'Wahrzeichen', 'Bei welcher Stadt steht der Mäuseturm auf einer Rheininsel?', 'Bingen', ['Worms', 'Speyer'], 'Der Mäuseturm steht auf einer Rheininsel bei Bingen.', 3),
 
   // Städte
@@ -144,7 +144,7 @@ export const NEUE_KARTEN = [
   k('we-aachen', 'Welterbe', 'Welches war 1978 die erste deutsche Welterbestätte?', 'Aachener Dom', ['Kölner Dom', 'Dom zu Speyer'], 'Der Aachener Dom wurde 1978 als erstes deutsches Welterbe aufgenommen.', 2),
   k('we-dessau', 'Welterbe', 'In welcher Stadt steht das Bauhaus-Gebäude von Walter Gropius?', 'Dessau', ['Weimar', 'Halle (Saale)'], 'Das berühmte Bauhaus-Gebäude von 1926 steht in Dessau.', 2),
   k('we-messel', 'Welterbe', 'Welche Fossilienfundstätte bei Darmstadt ist Welterbe?', 'Grube Messel', ['Solnhofen', 'Holzmaden'], 'In der Grube Messel fand man das Urpferdchen – heute Welterbe.', 2),
-  k('we-mittelrhein', 'Welterbe', 'Welche Flusslandschaft zwischen Bingen und Koblenz ist Welterbe?', 'Oberes Mittelrheintal', ['Moseltal', 'Lahntal'], 'Das Obere Mittelrheintal mit Loreley und Burgen ist Welterbe.', 2),
+  k('we-mittelrhein', 'Welterbe', 'Welche Flusslandschaft zwischen Bingen und Koblenz ist Welterbe?', 'Oberes Mittelrheintal', ['Unteres Moseltal', 'Mittleres Lahntal'], 'Das Obere Mittelrheintal mit Loreley und Burgen ist Welterbe.', 2),
   k('we-naumburg', 'Welterbe', 'Welcher Dom mit der Stifterfigur der Uta ist Welterbe?', 'Naumburger Dom', ['Magdeburger Dom', 'Merseburger Dom'], 'Die Uta von Naumburg steht im Naumburger Dom – seit 2018 Welterbe.', 2),
   k('we-kassel', 'Welterbe', 'In welcher Stadt liegt der Bergpark Wilhelmshöhe mit dem Herkules?', 'Kassel', ['Darmstadt', 'Wiesbaden'], 'Der Bergpark Wilhelmshöhe mit dem Herkules in Kassel ist Welterbe.', 2),
   k('we-elbtal', 'Welterbe', 'Welches deutsche Welterbe verlor 2009 seinen Titel wegen eines Brückenbaus?', 'Dresdner Elbtal', ['Oberes Mittelrheintal', 'Kölner Dom'], 'Wegen der Waldschlößchenbrücke wurde das Dresdner Elbtal 2009 gestrichen.', 3),

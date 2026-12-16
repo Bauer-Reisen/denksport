@@ -82,7 +82,7 @@ const GRUND = [
   k('wz-neuschwanstein', 'Wahrzeichen', 'In der Nähe welcher Stadt steht Schloss Neuschwanstein?', 'Füssen', ['Oberstdorf', 'Garmisch-Partenkirchen'], 'Schloss Neuschwanstein steht bei Füssen im Allgäu.'),
   k('wz-voelkerschlacht', 'Wahrzeichen', 'In welcher Stadt steht das Völkerschlachtdenkmal?', 'Leipzig', ['Dresden', 'Halle (Saale)'], 'Das Völkerschlachtdenkmal steht in Leipzig.'),
   k('wz-stadtmusikanten', 'Wahrzeichen', 'In welcher Stadt stehen die Stadtmusikanten aus dem Märchen als Bronzefigur?', 'Bremen', ['Hameln', 'Kassel'], 'Die Bremer Stadtmusikanten stehen in Bremen.'),
-  k('wz-roemer', 'Wahrzeichen', 'In welcher Stadt steht der „Römer“, das alte Rathaus?', 'Frankfurt am Main', ['Mainz', 'Aachen'], 'Der Römer ist das Rathaus von Frankfurt am Main.'),
+  k('wz-roemer', 'Wahrzeichen', 'In welcher Stadt steht der „Römer“, das alte Rathaus?', 'Frankfurt am Main', ['Frankfurt an der Oder', 'Mainz'], 'Der Römer ist das Rathaus von Frankfurt am Main.'),
   k('wz-residenz', 'Wahrzeichen', 'In welcher Stadt steht die Residenz mit dem großen Treppenhaus von Balthasar Neumann?', 'Würzburg', ['Bamberg', 'Ansbach'], 'Die Residenz mit dem Treppenhaus von Balthasar Neumann steht in Würzburg.'),
   k('wz-dom-aachen', 'Wahrzeichen', 'In welchem Dom ist Karl der Große begraben?', 'Aachen', ['Speyer', 'Köln'], 'Karl der Große ist im Aachener Dom begraben.'),
 

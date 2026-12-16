@@ -519,7 +519,13 @@ window.addEventListener('popstate', () => {
 
 // ---------- Offline ----------
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));
+  // Neue Version übernommen → einmal neu laden, damit sie sofort zu sehen ist
+  const hatteAlte = !!navigator.serviceWorker.controller;
+  let neuGeladen = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hatteAlte && !neuGeladen) { neuGeladen = true; location.reload(); }
+  });
 }
 
 start();
