@@ -261,7 +261,7 @@ export const NEU = {
     f('Welches Wort passt vor „-wehr“, „-werk“ und „-zeug“?', 'Feuer', ['Hand', 'Wasser'], '', 2),
     f('Wie oft kann man 5 von 25 abziehen?', 'einmal', ['fünfmal', 'viermal'], 'Nach dem ersten Mal zieht man 5 von 20 ab, nicht mehr von 25.', 3),
     f('Ein Ziegelstein wiegt 1 kg und einen halben Ziegelstein. Wie schwer ist er?', '2 kg', ['1,5 kg', '1 kg'], '', 3),
-    f('Schläger und Ball kosten zusammen 1,10 €. Der Schläger kostet 1 € mehr als der Ball. Was kostet der Ball?', '5 Cent', ['10 Cent', '1 Cent'], 'Ball 0,05 € plus Schläger 1,05 € ergibt 1,10 €.', 3),
+    f('Schläger und Ball kosten zusammen 1,10 €. Der Schläger kostet 1 € mehr als der Ball. Was kostet der Ball?', '5 Cent', ['10 Cent', '1 Cent'], 'Der Schläger kostet 1,05 €, zusammen 1,10 €. Bei 10 Cent wären es 1,20 €.', 3),
     f('5 Maschinen brauchen 5 Minuten für 5 Teile. Wie lange brauchen 100 Maschinen für 100 Teile?', '5 Minuten', ['100 Minuten', '20 Minuten'], '', 3),
     f('Seerosen verdoppeln täglich ihre Fläche und bedecken nach 48 Tagen den ganzen Teich. Wann war er halb bedeckt?', 'am 47. Tag', ['am 24. Tag', 'am 36. Tag'], '', 3),
     f('Welcher dieser Wochentage endet nicht auf „-tag“?', 'Mittwoch', ['Samstag', 'Donnerstag'], '', 1),

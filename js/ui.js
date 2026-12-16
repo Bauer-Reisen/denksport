@@ -13,9 +13,14 @@ export function el(tag, attrs = {}, ...kinder) {
   }
   for (const k of kinder.flat()) {
     if (k === null || k === undefined || k === false) continue;
-    e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+    e.append(k instanceof Node ? k : document.createTextNode(festeLeerzeichen(String(k))));
   }
   return e;
+}
+
+/** Zahl und Einheit nie trennen („1,10 €“ bleibt in einer Zeile). */
+export function festeLeerzeichen(t) {
+  return t.replace(/(\d) (?=(€|ct|Cent|Euro|%|km|m|cm|kg|g|l|Uhr|Min\.|Minuten|Stunden|Jahre?|Tage?)(?![\p{L}\d]))/gu, '$1\u00A0');
 }
 
 // ---------- Zitterschutz ----------

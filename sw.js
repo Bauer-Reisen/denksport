@@ -1,6 +1,6 @@
 // Offline-Speicher für Denksport. Zuerst das Netz fragen (damit Updates ankommen),
 // ohne Netz die gespeicherte Kopie nehmen.
-const VERSION = '1.1.2';
+const VERSION = '1.1.3';
 const CACHE = 'denksport-' + VERSION;
 const DATEIEN = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
