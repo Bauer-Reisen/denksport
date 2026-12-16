@@ -2,9 +2,11 @@
 // Reihenfolge = Reihenfolge, in der neue Karten kommen.
 // Je Karte: frage, antwort, zwei falsche Antworten, lernen (Satz beim ersten Zeigen).
 
-const k = (id, thema, frage, antwort, falsch, lernen) => ({ id, thema, frage, antwort, falsch, lernen });
+import { NEUE_KARTEN } from './deutschland-teil2.js';
 
-export const KARTEN = [
+const k = (id, thema, frage, antwort, falsch, lernen, stufe = 1) => ({ id, thema, frage, antwort, falsch, lernen, stufe });
+
+const GRUND = [
   // Bundesländer und Landeshauptstädte
   k('bl-by', 'Bundesländer', 'Was ist die Landeshauptstadt von Bayern?', 'München', ['Nürnberg', 'Augsburg'], 'Bayern – Landeshauptstadt ist München.'),
   k('bl-th', 'Bundesländer', 'Was ist die Landeshauptstadt von Thüringen?', 'Erfurt', ['Weimar', 'Jena'], 'Thüringen – Landeshauptstadt ist Erfurt.'),
@@ -96,4 +98,23 @@ export const KARTEN = [
   k('st-passau', 'Städte', 'Welche Stadt heißt „Dreiflüssestadt“?', 'Passau', ['Koblenz', 'Kiel'], 'Passau ist die „Dreiflüssestadt“: Donau, Inn und Ilz.'),
 ];
 
+/**
+ * Reihenfolge, in der neue Karten kommen: erst alle leichten, dann mittlere, dann schwere –
+ * innerhalb einer Stufe die Themen im Wechsel, damit es abwechslungsreich bleibt.
+ */
+function ordnen(karten) {
+  const ergebnis = [];
+  for (const stufe of [1, 2, 3]) {
+    const jeThema = new Map();
+    for (const c of karten.filter(x => (x.stufe || 1) === stufe)) {
+      if (!jeThema.has(c.thema)) jeThema.set(c.thema, []);
+      jeThema.get(c.thema).push(c);
+    }
+    const listen = [...jeThema.values()];
+    while (listen.some(l => l.length)) for (const l of listen) if (l.length) ergebnis.push(l.shift());
+  }
+  return ergebnis;
+}
+
+export const KARTEN = ordnen([...GRUND, ...NEUE_KARTEN]);
 export const THEMEN = [...new Set(KARTEN.map(k => k.thema))];

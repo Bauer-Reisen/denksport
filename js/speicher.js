@@ -23,9 +23,9 @@ function neuesProfil(name) {
     uebungstage: 0,      // Anzahl Tage mit Übung (fällt nie)
     letzterUebungstag: null,
     einheiten: 0,        // abgeschlossene oder begonnene Einheiten
-    stufen: { tempo: { stufe: 0, serie: 0 }, muster: { stufe: 0, serie: 0 }, paare: { stufe: 0, serie: 0 } },
+    stufen: { tempo: { stufe: 0, serie: 0, anzahl: 0 }, knobeln: { stufe: 0, serie: 0, anzahl: 0 }, muster: { stufe: 0, serie: 0, anzahl: 0 }, paare: { stufe: 0, serie: 0, anzahl: 0 } },
     karten: {},          // Deutschland entdecken: id → { fach, faellig }
-    raetselZuletzt: {},  // Kategorie → zuletzt gestellte Fragen (Text)
+    stapel: {},          // je Rätsel-Kategorie / Knobel-Stufe: noch offene Fragen (ohne Wiederholung)
     einstellungen: { schrift: 0, vorlesen: true, dunkel: false },
     gruss: { text: '', von: '' },
   };
@@ -48,6 +48,7 @@ export function profilLaden(id) {
   const leer = neuesProfil(p.name);
   for (const k of Object.keys(leer)) if (p[k] === undefined) p[k] = leer[k];
   for (const k of Object.keys(leer.stufen)) if (!p.stufen[k]) p.stufen[k] = leer.stufen[k];
+  for (const k of Object.keys(leer.stufen)) if (p.stufen[k].anzahl === undefined) p.stufen[k].anzahl = 0;
   for (const k of Object.keys(leer.einstellungen)) if (p.einstellungen[k] === undefined) p.einstellungen[k] = leer.einstellungen[k];
   return p;
 }

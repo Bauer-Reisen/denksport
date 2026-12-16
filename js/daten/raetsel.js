@@ -1,7 +1,10 @@
-// Rätselecke: freiwillig, wird nicht gezählt. Je Frage: frage, antwort, zwei falsche, optional info.
-const f = (frage, antwort, falsch, info = '') => ({ frage, antwort, falsch, info });
+// Rätselecke: freiwillig. Je Frage: frage, antwort, zwei falsche, optional info, stufe 1–3.
+// Grundbestand hier, weitere Fragen in raetsel-teil1.js / raetsel-teil2.js.
+import { NEU as TEIL1 } from './raetsel-teil1.js';
+import { NEU as TEIL2 } from './raetsel-teil2.js';
+const f = (frage, antwort, falsch, info = '', stufe = 1) => ({ frage, antwort, falsch, info, stufe });
 
-export const KATEGORIEN = [
+const GRUND = [
   {
     id: 'sprichwort', name: 'Sprichwörter', zeichen: '💬',
     fragen: [
@@ -134,3 +137,15 @@ export const KATEGORIEN = [
     ],
   },
 ];
+
+const NEUE_THEMEN = [
+  { id: 'raten', name: 'Um die Ecke gedacht', zeichen: '💡', fragen: [] },
+  { id: 'kultur', name: 'Literatur, Musik und Kunst', zeichen: '🎭', fragen: [] },
+  { id: 'sport', name: 'Sport', zeichen: '⚽', fragen: [] },
+];
+const TEILE = [TEIL1, TEIL2];
+
+export const KATEGORIEN = [...GRUND, ...NEUE_THEMEN].map(k => ({
+  ...k,
+  fragen: [...k.fragen, ...TEILE.flatMap(t => t[k.id] || [])],
+})).filter(k => k.fragen.length);

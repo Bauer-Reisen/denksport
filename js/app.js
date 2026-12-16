@@ -4,8 +4,8 @@ import {
   profilListe, profilAnlegen, profilLaden, profilSpeichern, profilWaehlen, profilLoeschen,
   heute, uebungEintragen, heuteGeuebt, dauerhaftAnfragen,
 } from './speicher.js';
-import { tagKey, wocheKeys, nachPause, mischen } from './logik.js';
-import { UEBUNGEN, ABLAEUFE } from './uebungen.js';
+import { tagKey, wocheKeys, nachPause, ausStapel } from './logik.js';
+import { UEBUNGEN, ABLAEUFE, auswahlFrage, leisteWeg } from './uebungen.js';
 import { KARTEN } from './daten/deutschland.js';
 import { KATEGORIEN } from './daten/raetsel.js';
 
@@ -33,9 +33,14 @@ function darstellungAnwenden() {
 }
 
 // ---------- Navigation ----------
-function seite(fn, { neu = true, hilfe = '', zurueck = null } = {}) {
+function zurueckBeschriften(beenden) {
+  zurueckKnopf.replaceChildren(el('span', { 'aria-hidden': 'true' }, beenden ? '✕ ' : '‹ '), beenden ? 'Beenden' : 'Zurück');
+}
+function seite(fn, { neu = true, hilfe = '', zurueck = null, beenden = false } = {}) {
   vorlesenStopp();
+  leisteWeg();
   sperreZuruecksetzen();
+  zurueckBeschriften(beenden);
   if (neu) stapel.push(fn);
   hilfeText = hilfe;
   zurueckAktion = zurueck;
@@ -130,14 +135,14 @@ function willkommen() {
     el('h1', {}, `Willkommen, ${p.name}`),
     el('p', {}, 'Hier finden Sie ein paar Denkübungen und eine Rätselecke.'),
     el('p', {}, 'Es gibt nichts zu bestehen – die Übungen passen sich Ihnen an. Die ersten Runden sind zum Kennenlernen.'),
-    el('p', {}, 'Schön ist: dreimal pro Woche, etwa eine Viertelstunde.'),
+    el('p', {}, 'Eine Runde dauert etwa 20 Minuten. Üben Sie, so oft Sie Lust haben.'),
     vorlesenMoeglich() ? vorleseKnopf(text) : null,
     el('button', { class: 'knopf haupt', type: 'button', onclick: () => wurzel(heuteSeite, { hilfe: HILFE_HEUTE }) }, 'Los geht’s'),
   );
 }
 
 // ---------- Heute ----------
-const HILFE_HEUTE = 'Mit „Heute üben“ starten Sie drei kurze Übungen, zusammen etwa eine Viertelstunde. Sie können jederzeit aufhören.\nDie Punkte zeigen, an welchen Tagen dieser Woche Sie geübt haben. Schön sind drei Tage pro Woche.\nDie Rätselecke ist zum Vergnügen, ganz ohne Zählung.';
+const HILFE_HEUTE = 'Mit „Heute üben“ starten Sie vier Übungen, zusammen etwa 20 Minuten. Sie können jederzeit aufhören und so oft üben, wie Sie möchten.\nDie Punkte zeigen, an welchen Tagen dieser Woche Sie geübt haben. Schön sind drei Tage pro Woche.\nDie Rätselecke ist zum Vergnügen, ganz ohne Zählung.';
 
 function gruss() {
   const h = new Date().getHours();
@@ -191,7 +196,7 @@ function heuteSeite() {
   } else {
     bereich.append(el('button', { class: 'knopf haupt riesig', type: 'button', onclick: ueben },
       'Heute üben',
-      p.einheiten < KENNENLERNEN ? el('span', { class: 'unterzeile' }, 'Kennenlernen') : el('span', { class: 'unterzeile' }, 'etwa 15 Minuten')));
+      p.einheiten < KENNENLERNEN ? el('span', { class: 'unterzeile' }, 'Kennenlernen') : el('span', { class: 'unterzeile' }, 'etwa 20 Minuten')));
   }
 
   bereich.append(
@@ -211,8 +216,8 @@ let einheit = null;
 function einheitStarten() {
   // Nach längerer Pause etwas leichter beginnen (ohne es zu erwähnen)
   if (!heuteGeuebt(p)) p.stufen = nachPause(p.stufen, p.letzterUebungstag, tagKey());
-  const zweite = p.einheiten % 2 === 0 ? 'muster' : 'paare';
-  einheit = { plan: ['tempo', zweite, 'deutschland'], schritt: 0, kennenlernen: p.einheiten < KENNENLERNEN, nr: p.einheiten + 1 };
+  const dritte = p.einheiten % 2 === 0 ? 'muster' : 'paare';
+  einheit = { plan: ['tempo', 'knobeln', dritte, 'deutschland'], schritt: 0, kennenlernen: p.einheiten < KENNENLERNEN, nr: p.einheiten + 1 };
   p.einheiten += 1;
   speichern();
   vorstellung();
@@ -225,6 +230,7 @@ function einheitBeenden() {
 
 function genug() {
   vorlesenStopp();
+  leisteWeg();
   const schliessen = fenster('Für heute genug?', el('p', {}, 'Was Sie bisher geübt haben, bleibt gespeichert.'), [
     el('button', { class: 'knopf haupt', onclick: () => { schliessen(); abschluss(true); } }, 'Ja, für heute genug'),
     el('button', { class: 'knopf zweit', onclick: () => schliessen() }, 'Weiter üben'),
@@ -244,7 +250,7 @@ function vorstellung() {
       el('button', { class: 'knopf haupt', type: 'button', onclick: () => uebungLaufen(art) }, 'Los geht’s'),
       el('button', { class: 'knopf leise-knopf', type: 'button', onclick: genug }, 'Für heute genug'),
     );
-  }, { neu: false, hilfe: `${u.erklaerung}\nMit „Für heute genug“ können Sie jederzeit aufhören. Was Sie geschafft haben, bleibt gespeichert.`, zurueck: genug });
+  }, { neu: false, hilfe: `${u.erklaerung}\nMit „Beenden“ oben links können Sie jederzeit aufhören. Was Sie geschafft haben, bleibt gespeichert.`, zurueck: genug, beenden: true });
 }
 
 function uebungLaufen(art) {
@@ -262,9 +268,10 @@ function uebungLaufen(art) {
       else bewegungAngebot();
     },
   };
-  hilfeText = `${UEBUNGEN[art]?.erklaerung || ''}\nMit „Für heute genug“ können Sie jederzeit aufhören.`;
+  hilfeText = `${UEBUNGEN[art]?.erklaerung || ''}\nMit „Beenden“ oben links können Sie jederzeit aufhören.`;
   zurueckAktion = genug;
   zurueckKnopf.hidden = false;
+  zurueckBeschriften(true);
   sperreZuruecksetzen();
   ABLAEUFE[art](ctx);
 }
@@ -279,24 +286,25 @@ function pause(fertigArt) {
       el('button', { class: 'knopf haupt', type: 'button', onclick: vorstellung }, 'Weiter'),
       el('button', { class: 'knopf zweit', type: 'button', onclick: () => abschluss(true) }, 'Für heute genug'),
     );
-  }, { neu: false, hilfe: 'Atmen Sie kurz durch. Mit „Weiter“ geht es zur nächsten Übung.', zurueck: () => abschluss(true) });
+  }, { neu: false, hilfe: 'Atmen Sie kurz durch. Mit „Weiter“ geht es zur nächsten Übung.', zurueck: () => abschluss(true), beenden: true });
 }
 
 function bewegungAngebot() {
   seite(() => {
     bereich.append(
-      el('p', { class: 'uebung-name' }, 'Alle drei Übungen geschafft'),
+      el('p', { class: 'uebung-name' }, 'Alle Übungen geschafft'),
       el('h1', {}, 'Zum Schluss etwas Bewegung?'),
       el('p', {}, 'Etwa 3 Minuten. Alles geht im Sitzen. Wenn Sie stehen, halten Sie sich an einer Stuhllehne fest.'),
       el('button', { class: 'knopf haupt', type: 'button', onclick: () => bewegungLaufen() }, 'Ja, gern'),
       el('button', { class: 'knopf zweit', type: 'button', onclick: () => abschluss(false) }, 'Heute nicht'),
     );
-  }, { neu: false, hilfe: 'Die Bewegungsfolge ist freiwillig. Sie zeigt drei einfache Bewegungen, die Sie nachmachen und dann aus dem Kopf wiederholen.', zurueck: () => abschluss(false) });
+  }, { neu: false, hilfe: 'Die Bewegungsfolge ist freiwillig. Sie zeigt drei einfache Bewegungen, die Sie nachmachen und dann aus dem Kopf wiederholen.', zurueck: () => abschluss(false), beenden: true });
 }
 
 function bewegungLaufen() {
   const beginn = performance.now();
   zurueckAktion = () => abschluss(false);
+  zurueckBeschriften(true);
   hilfeText = 'Machen Sie jede Bewegung in Ihrem Tempo nach. Tippen Sie dann auf „Weiter“. Es wird nichts geprüft.';
   ABLAEUFE.bewegung({
     p, bereich, speichern,
@@ -329,73 +337,47 @@ function abschluss(vorzeitig) {
 }
 
 // ---------- Rätselecke ----------
-const HILFE_RAETSEL = 'Wählen Sie ein Thema. Es kommen fünf Fragen mit je drei Antworten. Hier wird nichts gezählt – nur zum Vergnügen.';
+const HILFE_RAETSEL = 'Wählen Sie ein Thema. Es kommen sechs Fragen mit je drei Antworten, von leicht bis knifflig. Eine Frage kommt erst wieder, wenn alle Fragen des Themas einmal dran waren.';
 function raetselecke() {
   bereich.append(
     el('h1', {}, 'Rätselecke'),
-    el('p', {}, 'Zum Vergnügen – hier wird nichts gezählt.'),
+    el('p', {}, 'Zum Vergnügen – von leicht bis knifflig.'),
     el('div', { class: 'themen' }, ...KATEGORIEN.map(k =>
       el('button', { class: 'knopf zweit thema', type: 'button', onclick: () => raetselRunde(k) },
         el('span', { 'aria-hidden': 'true' }, k.zeichen + ' '), k.name))),
   );
 }
 
+const RAETSEL_RUNDE = 6;
 function raetselRunde(kat) {
-  const zuletzt = p.raetselZuletzt[kat.id] || [];
-  const frisch = kat.fragen.filter(f => !zuletzt.includes(f.frage));
-  const pool = frisch.length >= 5 ? frisch : kat.fragen;
-  const fragen = mischen(pool).slice(0, 5);
-  p.raetselZuletzt[kat.id] = [...zuletzt, ...fragen.map(f => f.frage)].slice(-Math.max(5, kat.fragen.length - 5));
+  const { gezogen, stapel: rest } = ausStapel(kat.fragen.map(f => f.frage), p.stapel[kat.id], RAETSEL_RUNDE);
+  p.stapel[kat.id] = rest;
   speichern();
-  let i = 0;
+  // innerhalb der Runde von leicht nach schwer
+  const fragen = gezogen.map(t => kat.fragen.find(f => f.frage === t)).sort((a, b) => (a.stufe || 2) - (b.stufe || 2));
+  let i = 0, richtig = 0;
   const ctx = { p, bereich, speichern, vorlesenAn: p.einstellungen.vorlesen && vorlesenMoeglich() };
+  const zurRaetselecke = () => { stapel = [heuteSeite]; seite(raetselecke, { hilfe: HILFE_RAETSEL }); };
   function frage() {
     if (i >= fragen.length) return ende();
     const f = fragen[i++];
-    const auswahl = mischen([f.antwort, ...f.falsch]);
-    seite(() => {
-      const raster = el('div', { class: 'kacheln', style: '--spalten:1' });
-      for (const w of auswahl) {
-        const b = el('button', {
-          class: 'kachel', type: 'button', 'data-wert': w,
-          onclick: () => {
-            if (raster.dataset.fertig) return;
-            raster.dataset.fertig = '1';
-            const ok = w === f.antwort;
-            raster.querySelectorAll('.kachel').forEach(k => {
-              k.disabled = true;
-              if (k.dataset.wert === f.antwort) { k.classList.add('richtig'); k.prepend(el('span', { 'aria-hidden': 'true' }, '✓ ')); }
-              else if (k === b) { k.classList.add('daneben'); k.prepend(el('span', { 'aria-hidden': 'true' }, '✗ ')); }
-              else k.classList.add('leise');
-            });
-            weiterBox.append(
-              el('div', { class: 'rueckmeldung ' + (ok ? 'ok' : 'hinweis'), role: 'status' },
-                el('p', { class: 'rm-text' }, ok ? '✓ Stimmt.' : `→ Gesucht war: ${f.antwort}.`),
-                f.info ? el('p', { class: 'rm-zusatz' }, f.info) : null),
-              el('button', { class: 'knopf haupt', type: 'button', onclick: frage }, i >= fragen.length ? 'Fertig' : 'Weiter'));
-            weiterBox.querySelector('button')?.focus();
-          },
-        }, w);
-        raster.append(b);
-      }
-      const weiterBox = el('div');
-      bereich.append(
-        el('p', { class: 'uebung-name' }, `${kat.name} · ${i} von ${fragen.length}`),
-        el('h1', {}, f.frage),
-        ctx.vorlesenAn ? vorleseKnopf(`${f.frage} ${auswahl.join(', oder ')}?`) : null,
-        raster, weiterBox);
-    }, { neu: false, hilfe: HILFE_RAETSEL, zurueck: () => { stapel = [heuteSeite, raetselecke]; seite(raetselecke, { neu: false, hilfe: HILFE_RAETSEL }); } });
+    seite(() => {}, { neu: false, hilfe: HILFE_RAETSEL, zurueck: zurRaetselecke });
+    auswahlFrage(ctx, {
+      titel: `${kat.name} · ${i} von ${fragen.length}`, frage: f.frage, antwort: f.antwort, falsch: f.falsch,
+      zusatz: f.info, spalten: 'auto',
+    }, ok => { if (ok) richtig++; frage(); });
   }
   function ende() {
     seite(() => {
       bereich.append(
         el('h1', {}, 'Runde geschafft.'),
-        el('p', {}, `Fünf Fragen zum Thema ${kat.name}.`),
+        el('p', {}, `${richtig} von ${fragen.length} gewusst – ${kat.name}.`),
+        el('p', { class: 'leise' }, `In diesem Thema gibt es ${kat.fragen.length} Fragen. Sie kommen erst wieder, wenn alle einmal dran waren.`),
         el('button', { class: 'knopf haupt', type: 'button', onclick: () => raetselRunde(kat) }, 'Noch eine Runde'),
-        el('button', { class: 'knopf zweit', type: 'button', onclick: () => { stapel = [heuteSeite]; seite(raetselecke, { hilfe: HILFE_RAETSEL }); } }, 'Anderes Thema'),
+        el('button', { class: 'knopf zweit', type: 'button', onclick: zurRaetselecke }, 'Anderes Thema'),
         el('button', { class: 'knopf zweit', type: 'button', onclick: () => wurzel(heuteSeite, { hilfe: HILFE_HEUTE }) }, 'Zum Startbildschirm'),
       );
-    }, { neu: false, hilfe: HILFE_RAETSEL, zurueck: () => { stapel = [heuteSeite]; seite(raetselecke, { hilfe: HILFE_RAETSEL }); } });
+    }, { neu: false, hilfe: HILFE_RAETSEL, zurueck: zurRaetselecke });
   }
   frage();
 }

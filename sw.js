@@ -1,11 +1,12 @@
 // Offline-Speicher für Denksport. Zuerst das Netz fragen (damit Updates ankommen),
 // ohne Netz die gespeicherte Kopie nehmen.
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const CACHE = 'denksport-' + VERSION;
 const DATEIEN = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/ui.js', 'js/logik.js', 'js/speicher.js', 'js/uebungen.js',
-  'js/daten/deutschland.js', 'js/daten/raetsel.js', 'js/daten/bewegung.js',
+  'js/daten/deutschland.js', 'js/daten/deutschland-teil2.js', 'js/daten/raetsel.js', 'js/daten/raetsel-teil1.js',
+  'js/daten/raetsel-teil2.js', 'js/daten/bewegung.js', 'js/daten/knobel.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
 
